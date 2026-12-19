@@ -4,7 +4,7 @@ My personal website, built with [React](https://react.dev/) and [Blueprint](http
 
 ## Getting started
 
-Use the Node version in `.nvmrc`:
+Use the Node version in `.nvmrc` (the current LTS release line, Node 24):
 
 ```bash
 nvm use
@@ -20,6 +20,10 @@ Runs the app in development mode at [http://localhost:3000](http://localhost:300
 ### `npm test`
 
 Runs the tests with [Vitest](https://vitest.dev/) in watch mode. Use `npx vitest run` for a single run.
+
+### `npm run lint`
+
+Checks the code with [ESLint](https://eslint.org/) (configured in `eslint.config.js`). CI runs it before every build.
 
 ### `npm run build`
 
