@@ -1,6 +1,6 @@
 {
   "name": "mramos.dev",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:ci": "vitest run"
   },
   "dependencies": {
     "@blueprintjs/core": "^6.25.1",
