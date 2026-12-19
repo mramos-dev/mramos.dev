@@ -43,5 +43,6 @@ GitHub Actions deploys the site to Firebase Hosting:
 
 - Every pull request gets a preview channel, linked in a comment on the PR, that expires after 2 days.
 - Every push to `main` deploys to the live site.
+- Dependabot PRs (and PRs from forks) run the lint, test and build checks but skip the preview deploy, because GitHub doesn't give them the Firebase credentials.
 
 Security headers, including the Content Security Policy, are set in `firebase.json`. The policy only allows scripts, styles and other resources from the site itself, so loading anything from another domain (fonts, analytics, embeds) means adding that domain to it.
