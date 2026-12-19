@@ -1,6 +1,8 @@
 .Body {
+   /* dvh accounts for mobile browser toolbars; vh is the fallback for older browsers. */
    height: calc(100vh - 100px);
-   overflow-y: scroll;
+   height: calc(100dvh - 100px);
+   overflow-y: auto;
 }
 
 .BodyText h3 {

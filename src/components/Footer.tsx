@@ -1,12 +1,14 @@
 import linkedInLogo from '../img/in.png';
 import githubLogo from '../img/gh.png'
 import { Navbar, Alignment, AnchorButton } from "@blueprintjs/core";
-import type { State } from '../interfaces';
+import { useMediaQuery } from '../hooks';
 
-export const Footer = ({ state }: { state: State }) => {
+export const Footer = () => {
+    const showUsernames = useMediaQuery('(min-width: 475px)');
+
     return (
-        <footer >
-            <Navbar >
+        <footer>
+            <Navbar>
                 <Navbar.Group align={Alignment.LEFT}>
                     <Navbar.Heading>Do Great Things!</Navbar.Heading>
                 </Navbar.Group>
@@ -16,14 +18,14 @@ export const Footer = ({ state }: { state: State }) => {
                         href="https://www.linkedin.com/in/marco-ramos-dev"
                         text={
                             <span>
-                                <img src={linkedInLogo} alt="linkedin" height={20} /> {state.viewport.width >= 475 && "marco-ramos-dev"}
+                                <img src={linkedInLogo} alt="LinkedIn" height={20} /> {showUsernames && "marco-ramos-dev"}
                             </span>} />
                     <AnchorButton
                         variant="minimal"
                         href="https://github.com/mramos-dev"
                         text={
                             <span>
-                                <img src={githubLogo} alt="github" height={20} /> {state.viewport.width >= 475 && "mramos-dev"}
+                                <img src={githubLogo} alt="GitHub" height={20} /> {showUsernames && "mramos-dev"}
                             </span>} />
                 </Navbar.Group>
             </Navbar>
