@@ -1,7 +1,7 @@
 import linkedInLogo from '../img/in.png';
 import githubLogo from '../img/gh.png'
 import { Navbar, Alignment, AnchorButton } from "@blueprintjs/core";
-import { State } from '../interfaces';
+import type { State } from '../interfaces';
 
 export const Footer = ({ state }: { state: State }) => {
     return (
@@ -12,14 +12,14 @@ export const Footer = ({ state }: { state: State }) => {
                 </Navbar.Group>
                 <Navbar.Group align={Alignment.RIGHT}>
                     <AnchorButton
-                        className="bp4-minimal"
+                        variant="minimal"
                         href="https://www.linkedin.com/in/marco-ramos-dev"
                         text={
                             <span>
                                 <img src={linkedInLogo} alt="linkedin" height={20} /> {state.viewport.width >= 475 && "marco-ramos-dev"}
                             </span>} />
                     <AnchorButton
-                        className="bp4-minimal"
+                        variant="minimal"
                         href="https://github.com/mramos-dev"
                         text={
                             <span>

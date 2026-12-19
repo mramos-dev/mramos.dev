@@ -6,7 +6,7 @@ import { Component } from 'react'
 import { About, Availability, Header, Body, Footer } from './components';
 import { getTheme, setTheme, isDarkTheme } from './utilities';
 
-import { IResizeEntry, ResizeSensor } from "@blueprintjs/core";
+import { type ResizeEntry, ResizeSensor } from "@blueprintjs/core";
 
 // 
 
@@ -79,7 +79,7 @@ export default class App extends Component {
     )
   }
 
-  private handleResize = (entries: IResizeEntry[]) => {
+  private handleResize = (entries: ResizeEntry[]) => {
     const entry = entries[0];
     const height = entry.contentRect.height;
     const width = entry.contentRect.width;

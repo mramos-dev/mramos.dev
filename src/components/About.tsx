@@ -14,7 +14,8 @@ export const About = ({ state, onToggleAbout }: { state: State; onToggleAbout: (
                         This site is written in React using Blueprint as a component library and deployed using Firebase hosting.
                     </strong>
                 </p>
-                <h4><a href="https://reactjs.org/">React</a> & <a href="https://twemoji.twitter.com/">Twemoji</a></h4>
+                <p className={Classes.TEXT_MUTED}>Version {__APP_VERSION__}</p>
+                <h4><a href="https://react.dev/">React</a> & <a href="https://twemoji.twitter.com/">Twemoji</a></h4>
                 <p>Copyright 2020 Twitter, Inc and other contributors</p>
                 <p>Code licensed under the MIT License: <a href="http://opensource.org/licenses/MIT">http://opensource.org/licenses/MIT</a></p>
                 <p>Graphics licensed under CC-BY 4.0: <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
