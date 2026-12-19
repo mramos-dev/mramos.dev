@@ -1,6 +1,6 @@
 {
   "name": "mramos.dev",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,8 +18,7 @@
     "@blueprintjs/icons": "^6.17.0",
     "normalize.css": "^8.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "web-vitals": "^6.2.3"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

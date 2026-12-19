@@ -1,19 +1,30 @@
 import { Classes } from "@blueprintjs/core";
 
-export const DARK_THEME = Classes.DARK;
-export const LIGHT_THEME = "";
+export type Theme = "light" | "dark";
+
 const THEME_LOCAL_STORAGE_KEY = "mramos-dev-theme";
 
-export const isDarkTheme = (theme: string) => theme === DARK_THEME;
+/**
+ * The theme the visitor chose last, or their system setting if they never chose.
+ * Older versions of the site stored a Blueprint class name ("bp4-dark", or "" for light).
+ */
+export const getInitialTheme = (): Theme => {
+    const saved = localStorage.getItem(THEME_LOCAL_STORAGE_KEY);
+    if (saved !== null) {
+        return saved === "dark" || saved.endsWith("-dark") ? "dark" : "light";
+    }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
 
-/** Return the current theme className. */
-export const getTheme = (): string => {
-    return localStorage.getItem(THEME_LOCAL_STORAGE_KEY) || LIGHT_THEME;
-}
+/** Remember the visitor's choice for their next visit. */
+export const saveTheme = (theme: Theme) => {
+    localStorage.setItem(THEME_LOCAL_STORAGE_KEY, theme);
+};
 
-/** Persist the current theme className in local storage */
-export const setTheme = (useDark: boolean) => {
-    const nextThemeName = useDark ? DARK_THEME : LIGHT_THEME;
-    localStorage.setItem(THEME_LOCAL_STORAGE_KEY, nextThemeName);
-    return nextThemeName;
-}
+/**
+ * Apply the theme to <body>, so Blueprint's dialogs and popovers, which render
+ * outside the app's root element, pick it up too.
+ */
+export const applyTheme = (theme: Theme) => {
+    document.body.classList.toggle(Classes.DARK, theme === "dark");
+};

@@ -1,11 +1,10 @@
 import './Body.css';
-// import gcpCloudDev from '../img/gcp-cloud-dev.png'
 
 import { Card, Classes, Elevation } from "@blueprintjs/core";
 
 export const Body = () => {
   return (
-    <main >
+    <main>
       <Card className='Body' interactive={true} elevation={Elevation.ZERO}>
         <div className={`${Classes.RUNNING_TEXT} BodyText`}>
           <h3>Lifelong Learner with Passion & Integrity</h3>
@@ -31,22 +30,7 @@ export const Body = () => {
             </li>
           </ul>
         </div>
-{/*         <table className={Classes.HTML_TABLE}>
-          <thead>
-            <tr>
-              <th>Certificate</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Professional Cloud Developer<br />Google Cloud<br /><br />Issued Feb 2021<br />Expires Feb 2023</td>
-              <td><a href="https://www.credential.net/f06c9d63-a73d-46ad-8d31-67a31bc52402"><img src={gcpCloudDev} alt="gcp" height={150} /></a></td>
-            </tr>
-          </tbody>
-        </table> */}
       </Card>
-
-    </main >
+    </main>
   )
 }
