@@ -4,7 +4,7 @@ My personal website, built with [React](https://react.dev/) and [Blueprint](http
 
 ## Getting started
 
-Use the Node version in `.nvmrc`:
+Use the Node version in `.nvmrc` (the current LTS release line, Node 24):
 
 ```bash
 nvm use
@@ -19,7 +19,11 @@ Runs the app in development mode at [http://localhost:3000](http://localhost:300
 
 ### `npm test`
 
-Runs the tests with [Vitest](https://vitest.dev/) in watch mode. Use `npx vitest run` for a single run.
+Runs the tests with [Vitest](https://vitest.dev/) in watch mode. `npm run test:ci` runs them once, as CI does before every build.
+
+### `npm run lint`
+
+Checks the code with [ESLint](https://eslint.org/) (configured in `eslint.config.js`). CI runs it before every build.
 
 ### `npm run build`
 
@@ -39,3 +43,5 @@ GitHub Actions deploys the site to Firebase Hosting:
 
 - Every pull request gets a preview channel, linked in a comment on the PR, that expires after 2 days.
 - Every push to `main` deploys to the live site.
+
+Security headers, including the Content Security Policy, are set in `firebase.json`. The policy only allows scripts, styles and other resources from the site itself, so loading anything from another domain (fonts, analytics, embeds) means adding that domain to it.
