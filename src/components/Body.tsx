@@ -1,13 +1,13 @@
 import './Body.css';
 // import gcpCloudDev from '../img/gcp-cloud-dev.png'
 
-import { Card, Elevation } from "@blueprintjs/core";
+import { Card, Classes, Elevation } from "@blueprintjs/core";
 
 export const Body = () => {
   return (
     <main >
       <Card className='Body' interactive={true} elevation={Elevation.ZERO}>
-        <div className="bp4-running-text .modifier">
+        <div className={`${Classes.RUNNING_TEXT} BodyText`}>
           <h3>Lifelong Learner with Passion & Integrity</h3>
           <p>
             I'm a passionate software engineer with professional integrity who
@@ -31,7 +31,7 @@ export const Body = () => {
             </li>
           </ul>
         </div>
-{/*         <table className="bp4-html-table ">
+{/*         <table className={Classes.HTML_TABLE}>
           <thead>
             <tr>
               <th>Certificate</th>

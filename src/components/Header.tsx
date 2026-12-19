@@ -1,7 +1,6 @@
 import type { State } from '../interfaces';
 
-import { Navbar, Alignment, Button, AnchorButton, Menu, MenuItem, MenuDivider } from "@blueprintjs/core";
-import { Popover2 } from "@blueprintjs/popover2";
+import { Navbar, Alignment, Button, AnchorButton, Menu, MenuItem, MenuDivider, Popover } from "@blueprintjs/core";
 
 export const Header = ({ useDarkTheme, onToggleDark, onToggleMenu, onToggleAbout, onToggleAvailability, state }: {
     useDarkTheme: boolean,
@@ -18,10 +17,10 @@ export const Header = ({ useDarkTheme, onToggleDark, onToggleMenu, onToggleAbout
                 <Navbar.Group align={Alignment.LEFT}>
                     <Navbar.Heading>Marco Ramos</Navbar.Heading>
                     <Navbar.Divider />
-                    {state.viewport.width >= 410 && <Button className="bp4-minimal" icon="home" text="Home" />}
-                    {/* {state.viewport.width >= 410 && <Button className="bp4-minimal" icon="calendar" text="Availability" onClick={() => onToggleAvailability(true)} />} */}
+                    {state.viewport.width >= 410 && <Button variant="minimal" icon="home" text="Home" />}
+                    {/* {state.viewport.width >= 410 && <Button variant="minimal" icon="calendar" text="Availability" onClick={() => onToggleAvailability(true)} />} */}
                     {state.viewport.width >= 410 && <AnchorButton
-                        className="bp4-minimal"
+                        variant="minimal"
                         icon="document"
                         text="Resume"
                         href="resume.pdf"
@@ -29,16 +28,16 @@ export const Header = ({ useDarkTheme, onToggleDark, onToggleMenu, onToggleAbout
                 </Navbar.Group>
                 <Navbar.Group align={Alignment.RIGHT}>
                     {state.viewport.width >= 460 && <AnchorButton
-                        className="bp4-minimal"
+                        variant="minimal"
                         icon="phone"
                         text={state.viewport.width > 768 ? state.contact.phone : null}
                         href={`tel:${state.contact.phone}`} />}
                     {state.viewport.width >= 460 && <AnchorButton
-                        className="bp4-minimal"
+                        variant="minimal"
                         icon="envelope"
                         text={state.viewport.width > 768 ? "email@mramos.dev" : null}
                         href="mailto:email@mramos.dev" />}
-                    <Popover2
+                    <Popover
                         content={
                             <Menu>
                                 {state.viewport.width < 410 && <MenuItem icon="home" text="Home" />}
@@ -75,8 +74,8 @@ export const Header = ({ useDarkTheme, onToggleDark, onToggleMenu, onToggleAbout
                         onInteraction={(open) => onToggleMenu(open)}
                         placement="left-start"
                     >
-                        <Button className="bp4-minimal" icon="menu" />
-                    </Popover2>
+                        <Button variant="minimal" icon="menu" />
+                    </Popover>
                 </Navbar.Group>
             </Navbar>
         </header>
