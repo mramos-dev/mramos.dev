@@ -17,7 +17,7 @@ export const Header = ({ contact, useDarkTheme, onToggleDark, onToggleAbout }: {
     return (
         <header>
             <Navbar>
-                <Navbar.Group align={Alignment.LEFT}>
+                <Navbar.Group align={Alignment.START}>
                     <Navbar.Heading>Marco Ramos</Navbar.Heading>
                     <Navbar.Divider />
                     {showNavLinks && <Button variant="minimal" icon="home" text="Home" />}
@@ -28,7 +28,7 @@ export const Header = ({ contact, useDarkTheme, onToggleDark, onToggleAbout }: {
                         href="resume.pdf"
                         download />}
                 </Navbar.Group>
-                <Navbar.Group align={Alignment.RIGHT}>
+                <Navbar.Group align={Alignment.END}>
                     {showContactLinks && <AnchorButton
                         variant="minimal"
                         icon="phone"
@@ -80,5 +80,5 @@ export const Header = ({ contact, useDarkTheme, onToggleDark, onToggleAbout }: {
                 </Navbar.Group>
             </Navbar>
         </header>
-    )
-}
+    );
+};

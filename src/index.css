@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  background-color: #fff;
+  background-color: var(--bp-palette-white);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -13,7 +13,7 @@ body {
 }
 
 body.bp6-dark {
-  background-color: #404854;
+  background-color: var(--bp-palette-dark-gray-5);
 }
 
 code {
