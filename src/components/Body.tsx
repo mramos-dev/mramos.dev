@@ -1,11 +1,11 @@
 import './Body.css';
 
-import { Card, Classes, Elevation } from "@blueprintjs/core";
+import { Card, Classes } from "@blueprintjs/core";
 
 export const Body = () => {
   return (
     <main>
-      <Card className='Body' interactive={true} elevation={Elevation.ZERO}>
+      <Card className="Body">
         <div className={`${Classes.RUNNING_TEXT} BodyText`}>
           <h3>Lifelong Learner with Passion & Integrity</h3>
           <p>
@@ -32,5 +32,5 @@ export const Body = () => {
         </div>
       </Card>
     </main>
-  )
-}
+  );
+};

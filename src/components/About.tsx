@@ -1,12 +1,17 @@
-import { Button, Classes, Dialog } from "@blueprintjs/core";
+import { Button, Classes, Dialog, DialogBody, DialogFooter } from "@blueprintjs/core";
 
 export const About = ({ isOpen, onToggleAbout }: { isOpen: boolean; onToggleAbout: (open: boolean) => void }) => {
+    const close = () => onToggleAbout(false);
+
     return (
-        <Dialog className="Dialog" isOpen={isOpen} onClose={() => onToggleAbout(false)}>
-            <div className={Classes.DIALOG_HEADER}>
-                <h2>About this site.</h2>
-            </div>
-            <div className={Classes.DIALOG_BODY}>
+        <Dialog
+            className="Dialog"
+            title="About this site."
+            isCloseButtonShown={false}
+            isOpen={isOpen}
+            onClose={close}
+        >
+            <DialogBody>
                 <p>
                     <strong>
                         This site is written in React using Blueprint as a component library and deployed using Firebase hosting.
@@ -20,12 +25,8 @@ export const About = ({ isOpen, onToggleAbout }: { isOpen: boolean; onToggleAbou
 
                 <h4><a href="https://blueprintjs.com/">Blueprint</a></h4>
                 <p>Licensed under <a href="https://github.com/palantir/blueprint/blob/develop/LICENSE">Apache-2.0</a></p>
-            </div>
-            <div className={Classes.DIALOG_FOOTER}>
-                <div className={Classes.DIALOG_FOOTER_ACTIONS}>
-                    <Button onClick={() => onToggleAbout(false)}>Close</Button>
-                </div>
-            </div>
+            </DialogBody>
+            <DialogFooter actions={<Button onClick={close}>Close</Button>} />
         </Dialog>
-    )
-}
+    );
+};
